@@ -7,6 +7,5 @@
   "scope": "/",
   "short_name": "PokéStock",
   "start_url": "./",
-  "theme_color": "#ffffff",
-  "description": "Inventaire et vente Pokémon TCG"
+  "theme_color": "#ffffff"
 }
