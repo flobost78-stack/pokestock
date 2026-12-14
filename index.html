@@ -73,7 +73,10 @@
 
         <!-- En-tête discret -->
         <div class="flex items-center justify-between pt-1 relative z-10">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Gestionnaire Vente TCG</span>
+            <button type="button" onclick="openAccountModal()" id="home-account-btn" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 text-indigo-300 border border-indigo-500/35 font-bold flex items-center gap-1.5 transition active:scale-95">
+                <i class="fa-solid fa-user-circle text-indigo-400"></i>
+                <span id="home-account-label">Compte Cloud</span>
+            </button>
             <span id="home-api-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-900/90 text-emerald-400 border border-emerald-500/30 font-semibold">
                 <i class="fa-solid fa-circle text-[7px] mr-1 align-middle"></i>Base FR
             </span>
@@ -94,14 +97,14 @@
                 <!-- Colonne Gauche : Cartes dynamique (Totales / Collection / Vente-Échange) & Séries -->
                 <div class="flex flex-col gap-2">
                     <div onclick="cycleHomeCardsStatMode()" role="button" tabindex="0" class="bg-slate-900/85 hover:bg-slate-800/90 border border-emerald-500/35 rounded-2xl py-2 px-2 transition active:scale-95 flex flex-col items-center justify-center shadow-lg cursor-pointer relative">
-                        <div class="flex items-center justify-between w-full px-1 mb-0.5">
+                        <div class="flex items-center justify-between w-full px-0.5 mb-0.5">
                             <span id="home-cards-mode-dots" class="flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
                             </span>
-                            <button type="button" onclick="event.stopPropagation(); openVisualGalleryModal();" title="Ouvrir le Classeur Visuel" class="text-[9px] font-bold text-slate-400 hover:text-white px-1 py-0.2 rounded bg-slate-950/80 border border-slate-800">
-                                <i class="fa-solid fa-up-right-from-square text-[8px]"></i>
+                            <button type="button" onclick="event.stopPropagation(); openVisualGalleryModal();" title="Ouvrir le Classeur Visuel" class="w-6 h-6 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/50 flex items-center justify-center shadow-sm active:scale-90 transition">
+                                <i class="fa-solid fa-expand text-[11px]"></i>
                             </button>
                         </div>
                         <span id="home-stat-cards" class="text-xl font-black text-emerald-400 leading-tight">0</span>
@@ -135,14 +138,14 @@
                 <!-- Colonne Droite : Cote dynamique (Totale / Collection / Vente-Échange) & Radar d'échange -->
                 <div class="flex flex-col gap-2">
                     <div onclick="cycleHomeValueStatMode()" role="button" tabindex="0" class="bg-slate-900/85 hover:bg-slate-800/90 border border-amber-500/35 rounded-2xl py-2 px-2 transition active:scale-95 flex flex-col items-center justify-center shadow-lg cursor-pointer relative">
-                        <div class="flex items-center justify-between w-full px-1 mb-0.5">
+                        <div class="flex items-center justify-between w-full px-0.5 mb-0.5">
                             <span id="home-value-mode-dots" class="flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
                             </span>
-                            <button type="button" onclick="event.stopPropagation(); openValueBreakdownModal();" title="Voir le détail des pépites" class="text-[9px] font-bold text-slate-400 hover:text-white px-1 py-0.2 rounded bg-slate-950/80 border border-slate-800">
-                                <i class="fa-solid fa-up-right-from-square text-[8px]"></i>
+                            <button type="button" onclick="event.stopPropagation(); openValueBreakdownModal();" title="Voir le détail des pépites" class="w-6 h-6 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/50 flex items-center justify-center shadow-sm active:scale-90 transition">
+                                <i class="fa-solid fa-expand text-[11px]"></i>
                             </button>
                         </div>
                         <span id="home-stat-value" class="text-lg font-black text-amber-400 leading-tight">— €</span>
@@ -195,6 +198,71 @@
         <div class="h-2"></div>
     </section>
 
+    <!-- ==================== MODALE COMPTE CLOUD EN LIGNE (CONNEXION / INSCRIPTION) ==================== -->
+    <div id="account-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-3">
+        <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold text-white">Compte Cloud en ligne</h3>
+                    <p class="text-xs text-slate-400">Sauvegarde automatique sur tous tes appareils</p>
+                </div>
+                <button type="button" onclick="closeAccountModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Vue connecté -->
+            <div id="account-logged-in-view" class="hidden space-y-3">
+                <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-3.5 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
+                            <i class="fa-solid fa-cloud-check mr-1"></i>Synchronisation Cloud Active
+                        </span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">100% Gratuit</span>
+                    </div>
+                    <p id="account-user-email" class="text-sm font-black text-white truncate">—</p>
+                    <p class="text-[11px] text-slate-400">Ta collection est enregistrée en ligne automatiquement à chaque ajout.</p>
+                </div>
+
+                <button type="button" onclick="logoutCloudAccount()" class="w-full py-3 px-4 rounded-2xl bg-slate-800 hover:bg-red-950/60 border border-slate-700 hover:border-red-800/60 text-slate-200 hover:text-red-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Se déconnecter</span>
+                </button>
+            </div>
+
+            <!-- Vue formulaire connexion / création de compte -->
+            <div id="account-logged-out-view" class="space-y-3">
+                <button type="button" onclick="loginWithGoogleCloud()" class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs flex items-center justify-center gap-2.5 shadow-lg active:scale-[0.98] transition">
+                    <i class="fa-brands fa-google text-red-500 text-sm"></i>
+                    <span>Continuer avec Google</span>
+                </button>
+
+                <div class="flex items-center gap-2 text-[10px] text-slate-500 uppercase font-bold">
+                    <div class="flex-1 h-px bg-slate-800"></div>
+                    <span>ou par e-mail</span>
+                    <div class="flex-1 h-px bg-slate-800"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <input id="account-email-input" type="email" placeholder="Adresse e-mail" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                    <input id="account-password-input" type="password" placeholder="Mot de passe (6 caractères min.)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="loginWithEmailCloud()" class="py-3 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs active:scale-95 transition">
+                        Se connecter
+                    </button>
+                    <button type="button" onclick="registerWithEmailCloud()" class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs active:scale-95 transition">
+                        Créer un compte
+                    </button>
+                </div>
+                <p class="text-[10px] text-slate-400 text-center leading-relaxed">
+                    Tes cartes déjà présentes sur ce téléphone seront automatiquement fusionnées dans ton compte lors de la connexion.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== ÉCRAN 2 : INTERFACE DE TRI RAPIDE (DESIGN ORIGINAL) ==================== -->
     <div id="sorting-screen" class="hidden flex-1 flex flex-col">
         <!-- HEADER : Liste | Accueil (203 séries FR prêtes) | Excel -->
@@ -206,11 +274,9 @@
                     <span id="header-stock-count" class="bg-blue-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
                 </button>
 
-                <button type="button" onclick="returnToHomeScreen()" class="h-11 px-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-center flex flex-col items-center justify-center active:scale-95 transition">
-                    <span class="text-xs font-extrabold text-white flex items-center gap-1 leading-tight">
-                        <i class="fa-solid fa-house text-red-400 text-[10px]"></i> Accueil
-                    </span>
-                    <span id="api-status-badge" class="text-[9px] font-bold text-emerald-400 leading-tight mt-0.5 truncate max-w-full">203 séries FR prêtes</span>
+                <button type="button" onclick="returnToHomeScreen()" class="h-11 px-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700/90 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition shadow">
+                    <i class="fa-solid fa-house text-red-400"></i>
+                    <span>Accueil</span>
                 </button>
 
                 <button type="button" onclick="openShareModal()" class="h-11 px-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition shadow-lg shadow-emerald-950/50">
@@ -888,6 +954,7 @@
         // Gestion du bouton / geste Retour natif du téléphone
         window.addEventListener('popstate', () => {
             const zoomModal = document.getElementById('zoom-modal');
+            const accountModal = document.getElementById('account-modal');
             const backupModal = document.getElementById('backup-modal');
             const friendGalleryModal = document.getElementById('friend-gallery-modal');
             const friendsModal = document.getElementById('friends-modal');
@@ -902,6 +969,9 @@
             if (!zoomModal.classList.contains('hidden')) {
                 zoomModal.classList.add('hidden');
                 zoomModal.classList.remove('flex');
+            } else if (accountModal && !accountModal.classList.contains('hidden')) {
+                accountModal.classList.add('hidden');
+                accountModal.classList.remove('flex');
             } else if (backupModal && !backupModal.classList.contains('hidden')) {
                 backupModal.classList.add('hidden');
                 backupModal.classList.remove('flex');
@@ -935,6 +1005,19 @@
                 updateHomeStats();
             }
         });
+
+        function openAccountModal() {
+            pushMobileBackState();
+            const modal = document.getElementById('account-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAccountModal() {
+            const modal = document.getElementById('account-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
 
         function pushMobileBackState() {
             try {
@@ -1070,7 +1153,6 @@
 
         // -------------------- COLLECTIONS (API TCGdex) --------------------
         async function initCollections() {
-            const badge = document.getElementById('api-status-badge');
             const homeBadge = document.getElementById('home-api-badge');
             try {
                 const res = await fetch(`${TCGDEX_API_BASE}/sets`);
@@ -1096,13 +1178,10 @@
                 if (validSets.length > 0) {
                     collections = validSets;
                 }
-                badge.innerHTML = `<i class="fa-solid fa-circle text-[7px] text-emerald-400 mr-1 align-middle"></i>${collections.length} séries FR`;
-                badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/60 font-medium";
                 if (homeBadge) {
                     homeBadge.innerHTML = `<i class="fa-solid fa-circle text-[7px] text-emerald-400 mr-1 align-middle"></i>${collections.length} séries FR`;
                 }
             } catch (err) {
-                badge.innerHTML = `<i class="fa-solid fa-circle text-[7px] text-amber-400 mr-1 align-middle"></i>Mode hors-ligne`;
                 if (homeBadge) {
                     homeBadge.innerHTML = `<i class="fa-solid fa-circle text-[7px] text-amber-400 mr-1 align-middle"></i>Catalogue hors-ligne`;
                 }
@@ -2873,7 +2952,16 @@
     <!-- ==================== SYNCHRONISATION CLOUD TEMPS RÉEL (FIREBASE) ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            onAuthStateChanged,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -2894,6 +2982,9 @@
         const db = getFirestore(app);
 
         let cloudReady = false;
+        let currentCloudUser = null;
+        let userAccountUnsubscribe = null;
+        let isApplyingCloudSnapshot = false;
         let myFriendCode = localStorage.getItem(FRIEND_CODE_KEY) || generateFriendCode();
         localStorage.setItem(FRIEND_CODE_KEY, myFriendCode);
 
@@ -2901,6 +2992,136 @@
         window.savedFriendCodes = JSON.parse(localStorage.getItem(FRIENDS_LIST_KEY) || '[]');
         window.friendsLiveCache = {};
         const friendUnsubscribers = {};
+
+        function updateAccountHeaderUI(user) {
+            const labelEl = document.getElementById('home-account-label');
+            const btnEl = document.getElementById('home-account-btn');
+            const loggedInView = document.getElementById('account-logged-in-view');
+            const loggedOutView = document.getElementById('account-logged-out-view');
+            const emailEl = document.getElementById('account-user-email');
+
+            if (user && !user.isAnonymous) {
+                const displayLabel = user.displayName || user.email || 'Connecté';
+                if (labelEl) labelEl.textContent = displayLabel.split('@')[0];
+                if (btnEl) {
+                    btnEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 font-bold flex items-center gap-1.5 transition active:scale-95";
+                }
+                if (loggedInView) loggedInView.classList.remove('hidden');
+                if (loggedOutView) loggedOutView.classList.add('hidden');
+                if (emailEl) emailEl.textContent = user.email || user.displayName || user.uid;
+            } else {
+                if (labelEl) labelEl.textContent = 'Connexion Cloud';
+                if (btnEl) {
+                    btnEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 text-indigo-300 border border-indigo-500/35 font-bold flex items-center gap-1.5 transition active:scale-95";
+                }
+                if (loggedInView) loggedInView.classList.add('hidden');
+                if (loggedOutView) loggedOutView.classList.remove('hidden');
+            }
+        }
+
+        function subscribeToUserCloudAccount(uid) {
+            if (userAccountUnsubscribe) {
+                userAccountUnsubscribe();
+                userAccountUnsubscribe = null;
+            }
+            const userDocRef = doc(db, 'users', uid);
+            userAccountUnsubscribe = onSnapshot(userDocRef, (snap) => {
+                if (!snap.exists()) {
+                    window.syncStockToCloud();
+                    return;
+                }
+                const data = snap.data();
+                const cloudStock = data.stock || {};
+                const localKeys = Object.keys(permanentStock || {});
+                const cloudKeys = Object.keys(cloudStock);
+
+                // Si le cloud est vide mais que le téléphone contient des cartes, on pousse le local vers le cloud
+                if (cloudKeys.length === 0 && localKeys.length > 0) {
+                    window.syncStockToCloud();
+                    return;
+                }
+
+                isApplyingCloudSnapshot = true;
+                permanentStock = cloudStock;
+                try {
+                    localStorage.setItem('pokestock_inventory_v1', JSON.stringify(permanentStock));
+                } catch (e) {}
+                if (data.friendCode) {
+                    myFriendCode = data.friendCode;
+                    localStorage.setItem(FRIEND_CODE_KEY, myFriendCode);
+                }
+                if (data.pseudo) {
+                    myPseudo = data.pseudo;
+                    localStorage.setItem(MY_PSEUDO_KEY, myPseudo);
+                }
+                if (Array.isArray(data.friendsCodes)) {
+                    window.savedFriendCodes = data.friendsCodes;
+                    localStorage.setItem(FRIENDS_LIST_KEY, JSON.stringify(window.savedFriendCodes));
+                    window.savedFriendCodes.forEach(subscribeToFriend);
+                }
+                updateProfileUI();
+                updateGlobalCounters();
+                updateHomeStats();
+                syncCurrentCardControls();
+                isApplyingCloudSnapshot = false;
+            });
+        }
+
+        window.loginWithGoogleCloud = async function () {
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+                closeAccountModal();
+                showToast("Connecté avec Google !", "success");
+            } catch (err) {
+                showToast("Active Google dans Firebase Auth ou utilise l'e-mail", "error");
+            }
+        };
+
+        window.loginWithEmailCloud = async function () {
+            const email = (document.getElementById('account-email-input').value || '').trim();
+            const pass = (document.getElementById('account-password-input').value || '').trim();
+            if (!email || pass.length < 6) {
+                showToast("Entre un e-mail et un mot de passe (6 car. min.)", "error");
+                return;
+            }
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                closeAccountModal();
+                showToast("Connexion réussie ! Collection synchronisée.", "success");
+            } catch (err) {
+                showToast("Identifiants incorrects ou compte inexistant", "error");
+            }
+        };
+
+        window.registerWithEmailCloud = async function () {
+            const email = (document.getElementById('account-email-input').value || '').trim();
+            const pass = (document.getElementById('account-password-input').value || '').trim();
+            if (!email || pass.length < 6) {
+                showToast("Entre un e-mail valide et 6 caractères minimum", "error");
+                return;
+            }
+            try {
+                await createUserWithEmailAndPassword(auth, email, pass);
+                closeAccountModal();
+                showToast("Compte créé ! Collection sauvegardée en ligne.", "success");
+            } catch (err) {
+                showToast("Impossible de créer le compte (e-mail déjà utilisé ?)", "error");
+            }
+        };
+
+        window.logoutCloudAccount = async function () {
+            try {
+                if (userAccountUnsubscribe) {
+                    userAccountUnsubscribe();
+                    userAccountUnsubscribe = null;
+                }
+                await signOut(auth);
+                await signInAnonymously(auth);
+                closeAccountModal();
+                showToast("Déconnecté du compte Cloud", "info");
+            } catch (err) {}
+        };
 
         function generateFriendCode() {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2927,7 +3148,7 @@
         }
 
         window.syncStockToCloud = async function () {
-            if (!cloudReady) return;
+            if (!cloudReady || isApplyingCloudSnapshot) return;
             const statusEl = document.getElementById('cloud-sync-status');
             try {
                 const compactStock = {};
@@ -2955,6 +3176,18 @@
                     stock: compactStock,
                     updatedAt: Date.now()
                 }, { merge: true });
+
+                if (currentCloudUser && !currentCloudUser.isAnonymous) {
+                    await setDoc(doc(db, 'users', currentCloudUser.uid), {
+                        uid: currentCloudUser.uid,
+                        email: currentCloudUser.email || '',
+                        friendCode: myFriendCode,
+                        pseudo: myPseudo,
+                        friendsCodes: window.savedFriendCodes || [],
+                        stock: compactStock,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                }
 
                 if (statusEl) {
                     statusEl.innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i>Classeur synchronisé en direct`;
@@ -3115,13 +3348,21 @@
             updateProfileUI();
             try {
                 onAuthStateChanged(auth, (user) => {
+                    currentCloudUser = user;
+                    updateAccountHeaderUI(user);
                     if (user) {
                         cloudReady = true;
-                        window.syncStockToCloud();
+                        if (!user.isAnonymous) {
+                            subscribeToUserCloudAccount(user.uid);
+                        } else {
+                            window.syncStockToCloud();
+                        }
                         window.savedFriendCodes.forEach(subscribeToFriend);
                     }
                 });
-                await signInAnonymously(auth);
+                if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
             } catch (err) {
                 const statusEl = document.getElementById('cloud-sync-status');
                 if (statusEl) {
